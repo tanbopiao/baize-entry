@@ -113,7 +113,7 @@
   </div>
 
   <footer>
-    演示模式：内置示例语料（example.org 示例证据），开题后接入真实检索。<br>
+    演示模式用内置示例语料（example.org 示例证据）；实况模式走 Crossref + arXiv 真实检索。<br>
     <a href="https://github.com/tanbopiao/baize-entry" target="_blank" rel="noopener">baize-entry · GitHub</a>
   </footer>
 </div>
@@ -121,7 +121,7 @@
 <script>
 (function () {
   var CAMP_LABEL = { majority: "多数阵营", minority: "少数阵营", opposition: "反方阵营" };
-  var VERDICT_LABEL = { disputed: "存在分歧", consensus: "共识", majority: "多数意见" };
+  var VERDICT_LABEL = { disputed: "存在分歧", consensus: "共识", majority: "多数意见", tentative: "证据单薄，待核证", insufficient: "证据不足" };
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {

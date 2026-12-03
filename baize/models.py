@@ -41,7 +41,7 @@ class Answer:
 
     question: str
     viewpoints: List[Viewpoint] = field(default_factory=list)
-    consensus: str = "insufficient"      # consensus / disputed / insufficient
+    consensus: str = "insufficient"      # consensus / disputed / tentative / insufficient
     reused: bool = False                 # 是否沿用追问留痕中的已核验结论
 
     def to_dict(self) -> dict:

@@ -297,6 +297,505 @@
           ]
         }
       ]
+    },
+    {
+      "run_id": "2026-12-03T22:50:17+08:00",
+      "mode": "live-retrieval",
+      "duration_ms": 82949,
+      "self_test": {
+        "total": 20,
+        "failures": 0
+      },
+      "questions": [
+        {
+          "question": "Does coffee consumption affect cardiovascular health",
+          "consensus": "consensus",
+          "reused": false,
+          "viewpoints": [
+            {
+              "claim": "Peer Review #3 of \"Long-term consumption of artificial sweeteners does not affect cardiovascular health and survival in rats (v0.1)\"",
+              "credibility": "multi_source_consistent",
+              "camp": "majority",
+              "conditions": "",
+              "evidences": [
+                {
+                  "source_name": "Crossref",
+                  "source_url": "https://doi.org/10.7287/peerj.13071v0.1/reviews/3",
+                  "publish_time": "2022",
+                  "quote": "",
+                  "stance": "neutral"
+                },
+                {
+                  "source_name": "Crossref",
+                  "source_url": "https://doi.org/10.7287/peerj.13071v0.1/reviews/1",
+                  "publish_time": "2022",
+                  "quote": "",
+                  "stance": "neutral"
+                },
+                {
+                  "source_name": "Crossref",
+                  "source_url": "https://doi.org/10.7287/peerj.13071v0.1/reviews/2",
+                  "publish_time": "2022",
+                  "quote": "",
+                  "stance": "neutral"
+                }
+              ]
+            },
+            {
+              "claim": "The Effect of Coffee and Quantity of Consumption on Specific Cardiovascular and All-Cause Mortality",
+              "credibility": "single_source",
+              "camp": "minority",
+              "conditions": "",
+              "evidences": [
+                {
+                  "source_name": "American Journal of Therapeutics",
+                  "source_url": "https://doi.org/10.1097/mjt.0000000000000099",
+                  "publish_time": "2016",
+                  "quote": "",
+                  "stance": "neutral"
+                }
+              ]
+            },
+            {
+              "claim": "The Digital Transformation in Health: How AI Can Improve the Performance of Health Systems",
+              "credibility": "single_source",
+              "camp": "minority",
+              "conditions": "",
+              "evidences": [
+                {
+                  "source_name": "arXiv",
+                  "source_url": "http://arxiv.org/abs/2409.16098v2",
+                  "publish_time": "2024-09-24",
+                  "quote": "Mobile health has the potential to revolutionize health care delivery and patient engagement. In this work, we discuss how integrating Artificial Intelligence into digital health applications-focused…",
+                  "stance": "neutral"
+                }
+              ]
+            },
+            {
+              "claim": "FADL:Federated-Autonomous Deep Learning for Distributed Electronic Health Record",
+              "credibility": "single_source",
+              "camp": "minority",
+              "conditions": "",
+              "evidences": [
+                {
+                  "source_name": "arXiv",
+                  "source_url": "http://arxiv.org/abs/1811.11400v2",
+                  "publish_time": "2018-11-28",
+                  "quote": "Electronic health record (EHR) data is collected by individual institutions and often stored across locations in silos. Getting access to these data is difficult and slow due to security, privacy, re…",
+                  "stance": "neutral"
+                }
+              ]
+            },
+            {
+              "claim": "Prediction of the onset of cardiovascular diseases from electronic health records using multi-task gated recurrent units",
+              "credibility": "single_source",
+              "camp": "minority",
+              "conditions": "",
+              "evidences": [
+                {
+                  "source_name": "arXiv",
+                  "source_url": "http://arxiv.org/abs/2007.08491v1",
+                  "publish_time": "2020-07-16",
+                  "quote": "In this work, we propose a multi-task recurrent neural network with attention mechanism for predicting cardiovascular events from electronic health records (EHRs) at different time horizons. The prop…",
+                  "stance": "neutral"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "question": "Should antipyretics be given promptly to febrile children",
+          "consensus": "consensus",
+          "reused": false,
+          "viewpoints": [
+            {
+              "claim": "Antipyretics in febrile children",
+              "credibility": "multi_source_consistent",
+              "camp": "majority",
+              "conditions": "",
+              "evidences": [
+                {
+                  "source_name": "The Lancet",
+                  "source_url": "https://doi.org/10.1016/0140-6736(91)92709-b",
+                  "publish_time": "1991",
+                  "quote": "",
+                  "stance": "neutral"
+                },
+                {
+                  "source_name": "Inpharma Weekly",
+                  "source_url": "https://doi.org/10.2165/00128413-199107920-00005",
+                  "publish_time": "1991",
+                  "quote": "",
+                  "stance": "neutral"
+                },
+                {
+                  "source_name": "AAP Grand Rounds",
+                  "source_url": "https://doi.org/10.1542/gr.10-4-42",
+                  "publish_time": "2003",
+                  "quote": "",
+                  "stance": "neutral"
+                }
+              ]
+            },
+            {
+              "claim": "Febrile Transfusion Reaction: What Blood Component Should Be Given Next?",
+              "credibility": "single_source",
+              "camp": "minority",
+              "conditions": "",
+              "evidences": [
+                {
+                  "source_name": "Vox Sanguinis",
+                  "source_url": "https://doi.org/10.1159/000465339",
+                  "publish_time": "1983",
+                  "quote": "",
+                  "stance": "neutral"
+                }
+              ]
+            },
+            {
+              "claim": "Understanding Factors that Shape Children's Long Term Engagement with an In-Home Learning Companion Robot",
+              "credibility": "single_source",
+              "camp": "minority",
+              "conditions": "",
+              "evidences": [
+                {
+                  "source_name": "arXiv",
+                  "source_url": "http://arxiv.org/abs/2205.09052v1",
+                  "publish_time": "2022-05-18",
+                  "quote": "Social robots are emerging as learning companions for children, and research shows that they facilitate the development of interest and learning even through brief interactions. However, little is kn…",
+                  "stance": "neutral"
+                }
+              ]
+            },
+            {
+              "claim": "Exploring Children's Preferences for Taking Care of a Social Robot",
+              "credibility": "single_source",
+              "camp": "minority",
+              "conditions": "",
+              "evidences": [
+                {
+                  "source_name": "arXiv",
+                  "source_url": "http://arxiv.org/abs/2205.09055v1",
+                  "publish_time": "2022-05-18",
+                  "quote": "Research in child-robot interactions suggests that engaging in \"care-taking\" of a social robot, such as tucking the robot in at night, can strengthen relationships formed between children and robots.…",
+                  "stance": "neutral"
+                }
+              ]
+            },
+            {
+              "claim": "When Children Program Intelligent Environments: Lessons Learned from a Serious AR Game",
+              "credibility": "single_source",
+              "camp": "minority",
+              "conditions": "",
+              "evidences": [
+                {
+                  "source_name": "arXiv",
+                  "source_url": "http://arxiv.org/abs/2105.04904v1",
+                  "publish_time": "2021-05-11",
+                  "quote": "While the body of research focusing on Intelligent Environments (IEs) programming by adults is steadily growing, informed insights about children as programmers of such environments are limited. Prev…",
+                  "stance": "neutral"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "question": "Is monosodium glutamate harmful to health",
+          "consensus": "consensus",
+          "reused": false,
+          "viewpoints": [
+            {
+              "claim": "Monosodium Glutamate",
+              "credibility": "multi_source_consistent",
+              "camp": "majority",
+              "conditions": "",
+              "evidences": [
+                {
+                  "source_name": "Crossref",
+                  "source_url": "https://doi.org/10.31003/uspnf_r5889_01_01",
+                  "publish_time": "unknown",
+                  "quote": "",
+                  "stance": "neutral"
+                },
+                {
+                  "source_name": "Crossref",
+                  "source_url": "https://doi.org/10.31003/uspnf_m54750_05_01",
+                  "publish_time": "unknown",
+                  "quote": "",
+                  "stance": "neutral"
+                },
+                {
+                  "source_name": "Crossref",
+                  "source_url": "https://doi.org/10.31003/uspnf_m54750_04_01",
+                  "publish_time": "unknown",
+                  "quote": "",
+                  "stance": "neutral"
+                }
+              ]
+            },
+            {
+              "claim": "Study of the effect of grape seed extract on the harmful effects of Monosodium Glutamate on chicken embryo Development",
+              "credibility": "single_source",
+              "camp": "minority",
+              "conditions": "",
+              "evidences": [
+                {
+                  "source_name": "Egyptian Journal of Chemistry and Environmental Health",
+                  "source_url": "https://doi.org/10.21608/ejceh.2020.233148",
+                  "publish_time": "2020",
+                  "quote": "",
+                  "stance": "neutral"
+                }
+              ]
+            },
+            {
+              "claim": "The Digital Transformation in Health: How AI Can Improve the Performance of Health Systems",
+              "credibility": "single_source",
+              "camp": "minority",
+              "conditions": "",
+              "evidences": [
+                {
+                  "source_name": "arXiv",
+                  "source_url": "http://arxiv.org/abs/2409.16098v2",
+                  "publish_time": "2024-09-24",
+                  "quote": "Mobile health has the potential to revolutionize health care delivery and patient engagement. In this work, we discuss how integrating Artificial Intelligence into digital health applications-focused…",
+                  "stance": "neutral"
+                }
+              ]
+            },
+            {
+              "claim": "Detecting Harmful Memes and Their Targets",
+              "credibility": "single_source",
+              "camp": "minority",
+              "conditions": "",
+              "evidences": [
+                {
+                  "source_name": "arXiv",
+                  "source_url": "http://arxiv.org/abs/2110.00413v1",
+                  "publish_time": "2021-09-24",
+                  "quote": "Among the various modes of communication in social media, the use of Internet memes has emerged as a powerful means to convey political, psychological, and socio-cultural opinions. Although memes are…",
+                  "stance": "neutral"
+                }
+              ]
+            },
+            {
+              "claim": "FADL:Federated-Autonomous Deep Learning for Distributed Electronic Health Record",
+              "credibility": "single_source",
+              "camp": "minority",
+              "conditions": "",
+              "evidences": [
+                {
+                  "source_name": "arXiv",
+                  "source_url": "http://arxiv.org/abs/1811.11400v2",
+                  "publish_time": "2018-11-28",
+                  "quote": "Electronic health record (EHR) data is collected by individual institutions and often stored across locations in silos. Getting access to these data is difficult and slow due to security, privacy, re…",
+                  "stance": "neutral"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "question": "Does drinking eight glasses of water a day improve health",
+          "consensus": "consensus",
+          "reused": false,
+          "viewpoints": [
+            {
+              "claim": "Health myths: Drink eight glasses of water per day",
+              "credibility": "multi_source_consistent",
+              "camp": "majority",
+              "conditions": "",
+              "evidences": [
+                {
+                  "source_name": "New Scientist",
+                  "source_url": "https://doi.org/10.1016/s0262-4079(13)62093-x",
+                  "publish_time": "2013",
+                  "quote": "",
+                  "stance": "neutral"
+                },
+                {
+                  "source_name": "Clinics in Dermatology",
+                  "source_url": "https://doi.org/10.1016/j.clindermatol.2010.03.022",
+                  "publish_time": "2010",
+                  "quote": "",
+                  "stance": "neutral"
+                },
+                {
+                  "source_name": "Crossref",
+                  "source_url": "https://doi.org/10.64628/aa.ga5snfmtt",
+                  "publish_time": "2011",
+                  "quote": "",
+                  "stance": "neutral"
+                },
+                {
+                  "source_name": "Crossref",
+                  "source_url": "https://doi.org/10.64628/aa.sksf4tn9q",
+                  "publish_time": "2018",
+                  "quote": "",
+                  "stance": "neutral"
+                }
+              ]
+            },
+            {
+              "claim": "Observation of the rare $B^0_s\\toμ^+μ^-$ decay from the combined analysis of CMS and LHCb data",
+              "credibility": "single_source",
+              "camp": "minority",
+              "conditions": "",
+              "evidences": [
+                {
+                  "source_name": "arXiv",
+                  "source_url": "http://arxiv.org/abs/1411.4413v2",
+                  "publish_time": "2014-11-17",
+                  "quote": "A joint measurement is presented of the branching fractions $B^0_s\\toμ^+μ^-$ and $B^0\\toμ^+μ^-$ in proton-proton collisions at the LHC by the CMS and LHCb experiments. The data samples were collected…",
+                  "stance": "neutral"
+                }
+              ]
+            },
+            {
+              "claim": "Expected Performance of the ATLAS Experiment - Detector, Trigger and Physics",
+              "credibility": "single_source",
+              "camp": "minority",
+              "conditions": "",
+              "evidences": [
+                {
+                  "source_name": "arXiv",
+                  "source_url": "http://arxiv.org/abs/0901.0512v4",
+                  "publish_time": "2008-12-28",
+                  "quote": "A detailed study is presented of the expected performance of the ATLAS detector. The reconstruction of tracks, leptons, photons, missing energy and jets is investigated, together with the performance…",
+                  "stance": "neutral"
+                }
+              ]
+            },
+            {
+              "claim": "Deep Search for Joint Sources of Gravitational Waves and High-Energy Neutrinos with IceCube During the Third Observing Run of LIGO and Virgo",
+              "credibility": "single_source",
+              "camp": "minority",
+              "conditions": "",
+              "evidences": [
+                {
+                  "source_name": "arXiv",
+                  "source_url": "http://arxiv.org/abs/2601.07595v3",
+                  "publish_time": "2026-01-12",
+                  "quote": "The discovery of joint sources of high-energy neutrinos and gravitational waves has been a primary target for the LIGO, Virgo, KAGRA, and IceCube observatories. The joint detection of high-energy neu…",
+                  "stance": "neutral"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "question": "Does aspirin prevent heart disease in healthy adults",
+          "consensus": "tentative",
+          "reused": false,
+          "viewpoints": [
+            {
+              "claim": "Aspirin does not prevent cancer, and vitamin E does not prevent heart disease or cancer",
+              "credibility": "single_source",
+              "camp": "majority",
+              "conditions": "",
+              "evidences": [
+                {
+                  "source_name": "BMJ",
+                  "source_url": "https://doi.org/10.1136/bmj.331.7508.69-b",
+                  "publish_time": "2005",
+                  "quote": "",
+                  "stance": "neutral"
+                }
+              ]
+            },
+            {
+              "claim": "Aspirin did not prevent deaths or disability in healthy older adults",
+              "credibility": "single_source",
+              "camp": "minority",
+              "conditions": "",
+              "evidences": [
+                {
+                  "source_name": "Crossref",
+                  "source_url": "https://doi.org/10.3310/signal-000696",
+                  "publish_time": "2018",
+                  "quote": "",
+                  "stance": "neutral"
+                }
+              ]
+            },
+            {
+              "claim": "Does Aspirin Prevent Incident Heart Failure in Healthy Older Adults? Examining the Evidence From the ASPREE Trial",
+              "credibility": "single_source",
+              "camp": "minority",
+              "conditions": "",
+              "evidences": [
+                {
+                  "source_name": "Circulation: Heart Failure",
+                  "source_url": "https://doi.org/10.1161/circheartfailure.122.009511",
+                  "publish_time": "2022",
+                  "quote": "",
+                  "stance": "neutral"
+                }
+              ]
+            },
+            {
+              "claim": "For cognitively healthy older adults, do aspirin and non-steroidal anti-inflammatory drugs (NSAIDs) help prevent dementia?",
+              "credibility": "single_source",
+              "camp": "minority",
+              "conditions": "",
+              "evidences": [
+                {
+                  "source_name": "Cochrane Clinical Answers",
+                  "source_url": "https://doi.org/10.1002/cca.3177",
+                  "publish_time": "2020",
+                  "quote": "",
+                  "stance": "neutral"
+                }
+              ]
+            },
+            {
+              "claim": "How reproducible are data-driven subtypes of Alzheimer's disease atrophy?",
+              "credibility": "single_source",
+              "camp": "minority",
+              "conditions": "",
+              "evidences": [
+                {
+                  "source_name": "arXiv",
+                  "source_url": "http://arxiv.org/abs/2412.00160v1",
+                  "publish_time": "2024-11-29",
+                  "quote": "Alzheimer's disease (AD) exhibits substantial clinical and biological heterogeneity, complicating efforts in treatment and intervention development. While new computational methods offer insights int…",
+                  "stance": "neutral"
+                }
+              ]
+            },
+            {
+              "claim": "Self-organized clustering, prediction, and superposition of long-term cognitive decline from short-term individual cognitive test scores in Alzheimer's disease",
+              "credibility": "single_source",
+              "camp": "minority",
+              "conditions": "",
+              "evidences": [
+                {
+                  "source_name": "arXiv",
+                  "source_url": "http://arxiv.org/abs/2402.12205v1",
+                  "publish_time": "2024-02-19",
+                  "quote": "Progressive cognitive decline spanning across decades is characteristic of Alzheimer's disease (AD). Various predictive models have been designed to realize its early onset and study the long-term tr…",
+                  "stance": "neutral"
+                }
+              ]
+            },
+            {
+              "claim": "Computational Analysis of Heart Rate Variability in Healthy Adults",
+              "credibility": "single_source",
+              "camp": "minority",
+              "conditions": "",
+              "evidences": [
+                {
+                  "source_name": "arXiv",
+                  "source_url": "http://arxiv.org/abs/2606.26816v1",
+                  "publish_time": "2026-06-25",
+                  "quote": "Heart Rate Variability (HRV) analysis is a key indicator of cardiac physiological state and aids in disease diagnosis. However, research on HRV parameters in healthy individuals remains limited, and …",
+                  "stance": "neutral"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

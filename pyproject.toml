@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "baize-entry"
+version = "0.2.0"
+description = "白泽 · 可查证的知识入口：多路检索、观点聚类、分歧并排，只排序不折中"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.9"
+keywords = ["evidence", "retrieval", "fact-checking", "dissent", "verifiable"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+]
+
+[project.scripts]
+baize = "baize.__main__:main"
+
+[project.urls]
+Homepage = "https://huodouai.com"
+Repository = "https://github.com/tanbopiao/baize-entry"
+
+[tool.setuptools]
+packages = ["baize"]

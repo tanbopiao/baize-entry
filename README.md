@@ -110,6 +110,36 @@ for vp in answer.viewpoints:
 
 架构逻辑详见 [ARCHITECTURE.md](ARCHITECTURE.md)，路线图见 [docs/ROADMAP.md](docs/ROADMAP.md)。
 
+## 真实检索
+
+引擎不绑定任何检索服务，但仓库自带两路真实适配器（公开学术 API，无需凭据、纯标准库实现）：
+
+- **Crossref**：期刊文献题目、摘要与 DOI 链接；
+- **arXiv**：预印本题目、摘要与原文链接。
+
+命令行直接查证一个问题：
+
+```bash
+python -m baize "Does coffee consumption affect health outcomes"
+python -m baize "问题" --json          # 结构化输出
+python -m baize "问题" --rows 8        # 每路取 8 条
+```
+
+也可以作为库使用：
+
+```python
+from baize.pipeline import BaizeEngine
+from baize.adapters import CrossrefAdapter, ArxivAdapter
+
+engine = BaizeEngine(adapters=[CrossrefAdapter(), ArxivAdapter()])
+answer = engine.answer("Does coffee consumption affect health outcomes")
+```
+
+网络失败时该路降级为空结果，其余路照常，整轮回答不中断。
+共识程度分四档：`consensus`（多来源一致）/ `disputed`（存在分歧）/
+`tentative`（证据单薄，待核证）/ `insufficient`（证据不足）——
+全部单一来源时绝不虚称共识。
+
 ## 无人值守演示
 
 参考「班次自动运行」的形态，仓库自带一个无人值守运行器：
@@ -117,6 +147,7 @@ for vp in answer.viewpoints:
 ```bash
 python examples/unattended_runner.py            # 跑一轮，写记录
 python examples/unattended_runner.py --keep 20  # 保留最近 20 轮
+python examples/unattended_runner.py --live     # 实况模式：真实检索
 ```
 
 每轮自动跑完五题全链路加自测，把带时间戳的运行记录追加到
@@ -124,8 +155,8 @@ python examples/unattended_runner.py --keep 20  # 保留最近 20 轮
 配套的[演示实况页](https://huodouai.com/whitepaper/baize-demo-20261203.html)
 读取该文件渲染：累计轮次脉搏、最新一轮五题的分歧并排与证据链、运行台账。
 
-当前为演示模式（内置示例语料，证据来自 example.org 示例条目）；
-接入真实检索适配器后，运行器无需改动——换 adapters 即可切到实况模式。
+默认演示模式（内置示例语料，证据来自 example.org 示例条目）；
+加 `--live` 切到实况模式，走 Crossref + arXiv 真实检索，运行器无需其他改动。
 
 ## 设计原则
 

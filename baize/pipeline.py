@@ -55,8 +55,11 @@ class BaizeEngine:
             consensus = "insufficient"
         elif any(vp.credibility == "disputed" for vp in ordered):
             consensus = "disputed"
-        else:
+        elif any(vp.credibility == "multi_source_consistent" for vp in ordered):
             consensus = "consensus"
+        else:
+            # 有观点但全部单一来源：不足以称共识，标注为待核证
+            consensus = "tentative"
 
         ans = Answer(question=parsed["question"], viewpoints=ordered, consensus=consensus)
         self.memory.remember(parsed["question"], ans)
