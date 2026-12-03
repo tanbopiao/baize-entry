@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>白泽 · 无人值守演示实况</title>
+<style>
+  :root {
+    --bg: #07090f;
+    --gold: #e8c97a;
+    --gold-dim: #b39a55;
+    --card: rgba(17, 21, 28, 0.78);
+    --line: rgba(232, 201, 122, 0.18);
+    --text: #d8dce4;
+    --muted: #7d8593;
+    --ok: #6fcf97;
+    --warn: #eb5757;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif;
+    line-height: 1.6;
+    padding: 32px 16px 64px;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; }
+  header { text-align: center; margin-bottom: 28px; }
+  h1 { color: var(--gold); font-size: 26px; letter-spacing: 2px; font-weight: 600; }
+  .sub { color: var(--muted); font-size: 13px; margin-top: 6px; }
+  .pulse {
+    display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
+    margin: 20px 0 28px;
+  }
+  .pulse .stat {
+    background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+    padding: 12px 20px; text-align: center; min-width: 130px;
+  }
+  .pulse .num { color: var(--gold); font-size: 22px; font-weight: 700; }
+  .pulse .label { color: var(--muted); font-size: 12px; margin-top: 2px; }
+  .mode-badge {
+    display: inline-block; padding: 3px 12px; border-radius: 999px;
+    border: 1px solid var(--line); color: var(--gold-dim); font-size: 12px;
+    background: rgba(232, 201, 122, 0.06);
+  }
+  h2 {
+    color: var(--gold); font-size: 17px; margin: 30px 0 14px;
+    padding-left: 10px; border-left: 3px solid var(--gold);
+  }
+  .qcard {
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    padding: 18px 20px; margin-bottom: 16px;
+  }
+  .qhead { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+  .qtitle { font-size: 16px; font-weight: 600; color: #f0f2f6; }
+  .verdict {
+    font-size: 12px; padding: 2px 10px; border-radius: 999px;
+    border: 1px solid var(--line); color: var(--gold);
+  }
+  .viewpoint { border-top: 1px dashed var(--line); padding: 10px 0 4px; margin-top: 8px; }
+  .vp-head { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .camp {
+    font-size: 11px; padding: 1px 8px; border-radius: 4px;
+    background: rgba(232, 201, 122, 0.10); color: var(--gold-dim);
+  }
+  .camp.opposition { background: rgba(235, 87, 87, 0.12); color: #e08a8a; }
+  .cred { font-size: 11px; color: var(--muted); }
+  .claim { font-size: 14px; margin: 4px 0 2px; color: #e6e9ef; }
+  .cond { font-size: 12px; color: var(--muted); }
+  .evidence { margin: 6px 0 0 14px; }
+  .evidence li { font-size: 12.5px; color: var(--muted); margin-bottom: 4px; list-style: none; }
+  .evidence .quote { color: #aeb6c2; }
+  .evidence a { color: var(--gold-dim); text-decoration: none; }
+  .evidence a:hover { text-decoration: underline; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--line); }
+  th { color: var(--gold-dim); font-weight: 500; }
+  td { color: var(--text); }
+  .ok { color: var(--ok); }
+  .fail { color: var(--warn); }
+  .placeholder { color: var(--muted); text-align: center; padding: 24px 0; }
+  footer {
+    margin-top: 40px; text-align: center; color: var(--muted); font-size: 12px;
+    border-top: 1px solid var(--line); padding-top: 16px;
+  }
+  footer a { color: var(--gold-dim); text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>白泽 · 无人值守演示实况</h1>
+    <div class="sub">可查证的知识入口 —— 班次自动运行，无需人工操作</div>
+    <div style="margin-top:10px"><span class="mode-badge" id="mode-badge">加载中…</span></div>
+  </header>
+
+  <div class="pulse">
+    <div class="stat"><div class="num" id="stat-runs">·</div><div class="label">累计运行轮次</div></div>
+    <div class="stat"><div class="num" id="stat-last">·</div><div class="label">最近运行时间</div></div>
+    <div class="stat"><div class="num" id="stat-selftest">·</div><div class="label">自测状态</div></div>
+    <div class="stat"><div class="num" id="stat-duration">·</div><div class="label">最近一轮耗时</div></div>
+  </div>
+
+  <h2>最新一轮 · 演示问题集</h2>
+  <div id="questions"><div class="placeholder">·</div></div>
+
+  <h2>运行台账</h2>
+  <div class="qcard" style="padding:8px 16px">
+    <table>
+      <thead><tr><th>运行时间</th><th>模式</th><th>题数</th><th>自测</th><th>耗时</th></tr></thead>
+      <tbody id="ledger"><tr><td colspan="5" class="placeholder">·</td></tr></tbody>
+    </table>
+  </div>
+
+  <footer>
+    演示模式：内置示例语料（example.org 示例证据），开题后接入真实检索。<br>
+    <a href="https://github.com/tanbopiao/baize-entry" target="_blank" rel="noopener">baize-entry · GitHub</a>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var CAMP_LABEL = { majority: "多数阵营", minority: "少数阵营", opposition: "反方阵营" };
+  var VERDICT_LABEL = { disputed: "存在分歧", consensus: "共识", majority: "多数意见" };
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function render(data) {
+    var runs = (data && data.runs) || [];
+    if (!runs.length) return;
+    var last = runs[runs.length - 1];
+
+    document.getElementById("mode-badge").textContent =
+      last.mode === "live-retrieval" ? "实况模式 · 真实检索" : "演示模式 · 内置示例语料";
+
+    document.getElementById("stat-runs").textContent = runs.length;
+    document.getElementById("stat-last").textContent = (last.run_id || "").replace(/T|\+08:00/g, " ").trim() || "·";
+    var st = last.self_test || {};
+    var stEl = document.getElementById("stat-selftest");
+    stEl.textContent = (st.total || 0) + " 项" + (st.failures ? " " + st.failures + " 失败" : " 全过");
+    stEl.className = "num " + (st.failures ? "fail" : "ok");
+    document.getElementById("stat-duration").textContent = (last.duration_ms || 0) + " ms";
+
+    var qHtml = "";
+    (last.questions || []).forEach(function (q) {
+      qHtml += '<div class="qcard"><div class="qhead">'
+        + '<span class="qtitle">' + esc(q.question) + '</span>'
+        + '<span class="verdict">' + esc(VERDICT_LABEL[q.consensus] || q.consensus || "·") + '</span>'
+        + '</div>';
+      (q.viewpoints || []).forEach(function (v) {
+        qHtml += '<div class="viewpoint"><div class="vp-head">'
+          + '<span class="camp ' + esc(v.camp) + '">' + esc(CAMP_LABEL[v.camp] || v.camp || "·") + '</span>'
+          + '<span class="cred">可信度：' + esc(v.credibility || "·") + '</span>'
+          + '</div>'
+          + '<div class="claim">' + esc(v.claim) + '</div>'
+          + (v.conditions ? '<div class="cond">适用条件：' + esc(v.conditions) + '</div>' : '')
+          + '<ul class="evidence">';
+        (v.evidences || []).forEach(function (e) {
+          qHtml += '<li><span class="quote">「' + esc(e.quote) + '」</span>'
+            + ' —— ' + esc(e.source_name) + ' · ' + esc(e.publish_time || "")
+            + (e.source_url ? ' · <a href="' + esc(e.source_url) + '" target="_blank" rel="noopener">来源</a>' : "")
+            + '</li>';
+        });
+        qHtml += '</ul></div>';
+      });
+      qHtml += '</div>';
+    });
+    document.getElementById("questions").innerHTML = qHtml || '<div class="placeholder">·</div>';
+
+    var rows = "";
+    runs.slice().reverse().forEach(function (r) {
+      var st2 = r.self_test || {};
+      rows += '<tr><td>' + esc((r.run_id || "").replace(/T|\+08:00/g, " ").trim()) + '</td>'
+        + '<td>' + esc(r.mode) + '</td>'
+        + '<td>' + ((r.questions || []).length) + '</td>'
+        + '<td class="' + (st2.failures ? "fail" : "ok") + '">' + (st2.total || 0) + ' 项' + (st2.failures ? " · " + st2.failures + " 失败" : " · 全过") + '</td>'
+        + '<td>' + (r.duration_ms || 0) + ' ms</td></tr>';
+    });
+    document.getElementById("ledger").innerHTML = rows;
+  }
+
+  fetch("demo_data.json", { cache: "no-store" })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(render)
+    .catch(function () {
+      document.getElementById("mode-badge").textContent = "数据加载中，稍后自动重试";
+      document.getElementById("questions").innerHTML = '<div class="placeholder">·</div>';
+    });
+})();
+</script>
+</body>
+</html>
