@@ -6,7 +6,7 @@
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.8%2B-blue.svg)](https://www.python.org/)
-[![Tests](https://img.shields.io/badge/tests-passing-brightgreen.svg)](tests/)
+[![Tests](https://img.shields.io/badge/tests-11%2F11%20passing-brightgreen.svg)](tests/)
 [![Deps](https://img.shields.io/badge/dependencies-zero-success.svg)](#设计原则)
 
 *元极恒一出品。*
@@ -117,6 +117,12 @@ for vp in answer.viewpoints:
 3. **只排序不折中**：分歧呈现保留各方原话与依据，不输出调和性结论；
 4. **留痕要标注**：沿用已核验结论时明确标记 `reused`，不把旧答案伪装成新检索；
 5. **不确定就说不确定**：证据不足时返回 `insufficient`，绝不硬凑一个答案。
+
+## 社区与贡献
+
+- 发现安全问题请看 [SECURITY.md](SECURITY.md)；
+- 想参与共建请看 [CONTRIBUTING.md](CONTRIBUTING.md)——新算子须附边界说明与用例，引用外部结论必须附来源；
+- 社区约定见 [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)：欢迎分歧、反对与证据，不传播无来源信息。
 
 ## 许可证
 
