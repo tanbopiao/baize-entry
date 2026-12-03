@@ -1,0 +1,72 @@
+name: Evolution Kernel
+
+# 白泽自动进化内核：每小时 :43 班次（对齐仓库生长规范班次约定）。
+# 冲刺期只巡检公开面洁净度，发现即报不擅改；冲刺结束后进入常态体检。
+# 全绿静默：不写账、不开票、不提交。
+
+on:
+  schedule:
+    - cron: '43 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: evolution-kernel
+  cancel-in-progress: false
+
+jobs:
+  evolve:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run evolution kernel
+        env:
+          EVOLUTION_SUMMARY: /tmp/evolution_summary.json
+        run: python scripts/evolution_kernel.py
+
+      - name: Commit ledger and file patrol issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -f /tmp/evolution_summary.json ]; then
+            FINDINGS=$(python -c "import json;print(len(json.load(open('/tmp/evolution_summary.json'))['findings']))")
+          else
+            FINDINGS=0
+          fi
+          if [ -f docs/evolution/LEDGER.md ] && ! git diff --quiet docs/evolution/LEDGER.md; then
+            git config user.name "baize-evolution-kernel"
+            git config user.email "baize-kernel@users.noreply.github.com"
+            git add docs/evolution/LEDGER.md
+            git commit -m "evolution: kernel ledger update $(date -u +%FT%TZ)"
+            git push
+          fi
+          if [ "$FINDINGS" -gt 0 ]; then
+            BODY=$(cat /tmp/evolution_summary.json)
+            EXISTING=$(gh issue list --label evolution-patrol --state open --json number --jq 'length')
+            if [ "$EXISTING" -gt 0 ]; then
+              gh issue comment "$(gh issue list --label evolution-patrol --state open --json number --jq '.[0].number')" \
+                --body "新一轮巡检发现（$(date -u +%FT%TZ)）：
+
+          \`\`\`json
+          $BODY
+          \`\`\`"
+            else
+              gh issue create \
+                --label evolution-patrol \
+                --title "进化内核巡检发现（需拍板）" \
+                --body "内核在公开面巡检中发现以下线索，按「发现即报不擅改」纪律等待拍板：
+
+          \`\`\`json
+          $BODY
+          \`\`\`"
+            fi
+          fi
