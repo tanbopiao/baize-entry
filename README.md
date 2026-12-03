@@ -5,11 +5,14 @@
 > 同一问题的不同观点并排呈现，分歧点一目了然。
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
+[![Evolution Kernel](https://github.com/tanbopiao/baize-entry/actions/workflows/evolution.yml/badge.svg)](https://github.com/tanbopiao/baize-entry/actions/workflows/evolution.yml)
 [![Python](https://img.shields.io/badge/python-3.8%2B-blue.svg)](https://www.python.org/)
 [![Tests](https://img.shields.io/badge/tests-11%2F11%20passing-brightgreen.svg)](tests/)
 [![Deps](https://img.shields.io/badge/dependencies-zero-success.svg)](#设计原则)
 
 *元极恒一出品。*
+
+本仓库由[自动进化内核](docs/evolution/LEDGER.md)守护：每小时公开面巡检与健康体检，进化台账实时追加、全程可查。
 
 ## 为什么需要白泽
 

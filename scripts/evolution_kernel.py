@@ -131,6 +131,16 @@ def main() -> int:
     }
 
     if summary["all_green"]:
+        # 每日心跳：CST 09:43 班次即使全绿也写一条心跳，让进化记录对外可见。
+        if now.hour == 9:
+            LEDGER.parent.mkdir(parents=True, exist_ok=True)
+            if not LEDGER.exists():
+                LEDGER.write_text(
+                    "# 白泽进化台账\n\n内核每小时自动巡检，本文件为追加式进化记录。\n",
+                    encoding="utf-8",
+                )
+            with LEDGER.open("a", encoding="utf-8") as fh:
+                fh.write(f"\n## {now.date()} 心跳\n\n- 巡检全绿，公开面洁净，无待拍板事项。\n")
         print(json.dumps(summary, ensure_ascii=False))
         return 0
 
