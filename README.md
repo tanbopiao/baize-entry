@@ -110,6 +110,23 @@ for vp in answer.viewpoints:
 
 架构逻辑详见 [ARCHITECTURE.md](ARCHITECTURE.md)，路线图见 [docs/ROADMAP.md](docs/ROADMAP.md)。
 
+## 无人值守演示
+
+参考「班次自动运行」的形态，仓库自带一个无人值守运行器：
+
+```bash
+python examples/unattended_runner.py            # 跑一轮，写记录
+python examples/unattended_runner.py --keep 20  # 保留最近 20 轮
+```
+
+每轮自动跑完五题全链路加自测，把带时间戳的运行记录追加到
+`demo/demo_data.json`（保留最近 20 轮），全程无人工操作。
+配套的[演示实况页](https://huodouai.com/whitepaper/baize-demo-20261203.html)
+读取该文件渲染：累计轮次脉搏、最新一轮五题的分歧并排与证据链、运行台账。
+
+当前为演示模式（内置示例语料，证据来自 example.org 示例条目）；
+接入真实检索适配器后，运行器无需改动——换 adapters 即可切到实况模式。
+
 ## 设计原则
 
 1. **引擎不持凭据**：检索能力通过 `SourceAdapter` 适配器注入，接入什么服务由使用方决定；
