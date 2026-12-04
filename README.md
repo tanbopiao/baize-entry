@@ -178,3 +178,7 @@ python examples/unattended_runner.py --live     # 实况模式：真实检索
 ## 许可证
 
 [Apache License 2.0](LICENSE)
+
+## Skill 封装
+
+仓库根目录带 `SKILL.md`（Agent Skills 格式）：name/description 前言＋用法与输出说明，可直接挂入支持技能的智能体。
