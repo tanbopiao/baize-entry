@@ -13,6 +13,7 @@
 按来源结构判定（见 dissent.py 的中立回退规则）。
 """
 import json
+import os
 import re
 import urllib.parse
 import urllib.request
@@ -140,5 +141,77 @@ class ArxivAdapter(SourceAdapter):
             self.last_error = ""
             return [parse_arxiv_entry(e, self._NS) for e in entries if e.find("atom:title", self._NS) is not None]
         except Exception as exc:
+            self.last_error = f"{type(exc).__name__}: {exc}"
+            return []
+
+def _http_post_json(url: str, payload: Dict[str, Any], api_key: str, timeout: int) -> Dict[str, Any]:
+    body = json.dumps(payload).encode("utf-8")
+    req = urllib.request.Request(
+        url,
+        data=body,
+        method="POST",
+        headers={
+            "User-Agent": "baize-entry/0.2 (verifiable knowledge entry)",
+            "Content-Type": "application/json",
+            "Authorization": "Bearer " + api_key,
+        },
+    )
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        return json.loads(resp.read().decode("utf-8"))
+
+
+def parse_zhipu_result(item: Dict[str, Any]) -> Evidence:
+    """把智谱 web_search 单条结果转成证据（独立函数，便于离线测试）。"""
+    return Evidence(
+        source_url=item.get("link", "") or item.get("url", ""),
+        source_name=item.get("media", "") or "智谱搜索",
+        publish_time=item.get("publish_date", "") or "unknown",
+        claim_text=_strip_jats(item.get("title", "")),
+        quote=_clip(_strip_jats(item.get("content", ""))),
+        stance="neutral",
+        adapter="zhipu-web",
+    )
+
+
+class ZhipuWebSearchAdapter(SourceAdapter):
+    """智谱开放平台 Web Search API 适配器：通用网页搜索证据路。
+
+    凭据由使用方注入（构造参数 api_key 或环境变量 BAIZE_ZHIPU_API_KEY），
+    适配器不落盘、不入仓；引擎与仓库均不持有任何密钥。
+    查询超 70 字符自动截断（API 上限）；未配置凭据或网络失败时
+    降级为空结果并记录 last_error，不中断整轮回答。
+    """
+
+    name = "zhipu-web"
+    _ENDPOINT = "https://open.bigmodel.cn/api/paas/v4/web_search"
+    _QUERY_MAX = 70  # 官方限制：search_query 建议不超过 70 字符
+
+    def __init__(self, api_key: str = "", max_results: int = 5,
+                 timeout: int = _DEFAULT_TIMEOUT,
+                 search_engine: str = "search_std", recency: str = "noLimit"):
+        self.api_key = api_key or os.environ.get("BAIZE_ZHIPU_API_KEY", "")
+        self.max_results = max(1, min(int(max_results), 50))
+        self.timeout = timeout
+        self.search_engine = search_engine
+        self.recency = recency
+        self.last_error = ""
+
+    def search(self, query: str) -> List[Evidence]:
+        if not self.api_key:
+            self.last_error = "missing_credentials: 传入 api_key 或设置环境变量 BAIZE_ZHIPU_API_KEY"
+            return []
+        payload = {
+            "search_query": query[: self._QUERY_MAX],
+            "search_engine": self.search_engine,
+            "search_intent": False,
+            "count": self.max_results,
+            "search_recency_filter": self.recency,
+        }
+        try:
+            data = _http_post_json(self._ENDPOINT, payload, self.api_key, self.timeout)
+            items = data.get("search_result") or []
+            self.last_error = ""
+            return [parse_zhipu_result(it) for it in items if it.get("title")]
+        except Exception as exc:  # 网络失败降级为空，不中断整轮
             self.last_error = f"{type(exc).__name__}: {exc}"
             return []

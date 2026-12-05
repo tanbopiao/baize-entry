@@ -115,10 +115,11 @@ for vp in answer.viewpoints:
 
 ## 真实检索
 
-引擎不绑定任何检索服务，但仓库自带两路真实适配器（公开学术 API，无需凭据、纯标准库实现）：
+引擎不绑定任何检索服务，仓库自带三路真实适配器（纯标准库实现）：
 
-- **Crossref**：期刊文献题目、摘要与 DOI 链接；
-- **arXiv**：预印本题目、摘要与原文链接。
+- **Crossref**：期刊文献题目、摘要与 DOI 链接（公开 API，无需凭据）；
+- **arXiv**：预印本题目、摘要与原文链接（公开 API，无需凭据）；
+- **智谱网页搜索**：通用网页搜索路（可选，需凭据——见下节）。
 
 命令行直接查证一个问题：
 
@@ -139,6 +140,32 @@ answer = engine.answer("Does coffee consumption affect health outcomes")
 ```
 
 网络失败时该路降级为空结果，其余路照常，整轮回答不中断。
+
+### 接入你自己的网页搜索路（凭据注入）
+
+仓库另带一路智谱开放平台 Web Search 适配器（`ZhipuWebSearchAdapter`），
+把通用网页结果接入证据链。遵循「引擎不持凭据」原则：
+密钥由使用方在运行时注入（构造参数或环境变量），不落盘、不入仓；
+未配置凭据或调用失败时该路自动降级跳过，其余路照常。
+
+```bash
+export BAIZE_ZHIPU_API_KEY="你的钥匙"    # 使用方自行注入，勿提交仓库
+```
+
+```python
+from baize.pipeline import BaizeEngine
+from baize.adapters import CrossrefAdapter, ArxivAdapter, ZhipuWebSearchAdapter
+
+engine = BaizeEngine(adapters=[
+    CrossrefAdapter(), ArxivAdapter(),
+    ZhipuWebSearchAdapter(),          # 自动读取 BAIZE_ZHIPU_API_KEY
+])
+answer = engine.answer("喝咖啡对健康有影响吗")
+```
+
+说明：智谱网页搜索为按次计费的开放平台服务（`search_std` 约 0.01 元/次），
+由使用方自行承担；查询超 70 字符自动截断（API 上限）；
+任何其他开放平台搜索 API 也可按同样方式实现 `SourceAdapter` 子类接入。
 共识程度分四档：`consensus`（多来源一致）/ `disputed`（存在分歧）/
 `tentative`（证据单薄，待核证）/ `insufficient`（证据不足）——
 全部单一来源时绝不虚称共识。
