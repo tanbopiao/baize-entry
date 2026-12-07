@@ -198,12 +198,16 @@ python examples/unattended_runner.py --live     # 实况模式：真实检索
 
 ## Mascot · 白泽
 
-Baize now has its own mascot — the little guardian beast from the *Classic of Mountains and Seas* who "knows all things and keeps watch over every being". The design baseline is locked in [`docs/mascot/`](docs/mascot/): the character sheet (`baize-mascot-sheet.png`) and the standing portrait (`baize-mascot.png`). Future artwork must be derived from these locked baselines (image-to-image only), so the little beast stays recognizable wherever it shows up.
+Baize now has its own mascot — the little guardian beast from the *Classic of Mountains and Seas* who "knows all things and keeps watch over every being". The design baseline is locked in [`docs/mascot/`](docs/mascot/): the character sheet (`baize-mascot-sheet.png`) and the standing portrait (`baize-mascot.png`). Future artwork must be derived from these locked baselines (image-to-image only), so the little beast stays recognizable wherever it shows up. A first sticker set (12 poses, led by the "Check the Source" sticker below) is also locked as the sticker-layer baseline.
 
-白泽有了自己的神兽萌宠形象——《山海经》里「通晓万物、护佑众生」的小守护兽。形象基准已锁档于 [`docs/mascot/`](docs/mascot/)：形象设定集（`baize-mascot-sheet.png`）与单体立绘（`baize-mascot.png`）；后续衍生图一律以基准图图生图，保持形象一致。
+白泽有了自己的神兽萌宠形象——《山海经》里「通晓万物、护佑众生」的小守护兽。形象基准已锁档于 [`docs/mascot/`](docs/mascot/)：形象设定集（`baize-mascot-sheet.png`）与单体立绘（`baize-mascot.png`）；后续衍生图一律以基准图图生图，保持形象一致。表情包第一辑（12 张，以「查有出处」领衔）也已锁档为表情包层基准。
 
 <p align="center">
   <img src="docs/mascot/baize-mascot.png" width="360" alt="Baize mascot / 白泽神兽萌宠">
+</p>
+
+<p align="center">
+  <img src="docs/mascot/baize-sticker-chayouchuzu.png" width="180" alt="Baize sticker: Check the Source / 白泽表情包：查有出处">
 </p>
 
 ## 社区与贡献
