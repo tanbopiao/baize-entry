@@ -49,6 +49,8 @@ jobs:
             git commit -m "evolution: kernel ledger update $(date -u +%FT%TZ)"
             git push
           fi
+          # 自愈：巡检标签不存在则先建，防建 issue 因缺标签整轮失败
+          gh label create evolution-patrol --force >/dev/null 2>&1 || true
           if [ "$FINDINGS" -gt 0 ]; then
             BODY=$(cat /tmp/evolution_summary.json)
             EXISTING=$(gh issue list --label evolution-patrol --state open --json number --jq 'length')
