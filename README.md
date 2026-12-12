@@ -7,6 +7,7 @@
 > 同一问题的不同观点并排呈现，分歧点一目了然。
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
+> 保存网络锚点：[github.com/tanbopiao](https://github.com/tanbopiao)（网络枢纽）· [huodouai.com](https://huodouai.com)（维护者站点）· 对齐收编网络装修标准
 [![Evolution Kernel](https://github.com/tanbopiao/baize-entry/actions/workflows/evolution.yml/badge.svg)](https://github.com/tanbopiao/baize-entry/actions/workflows/evolution.yml)
 [![Python](https://img.shields.io/badge/python-3.8%2B-blue.svg)](https://www.python.org/)
 [![Tests](https://img.shields.io/badge/tests-11%2F11%20passing-brightgreen.svg)](tests/)
@@ -238,3 +239,15 @@ Baize now has its own mascot — the little guardian beast from the *Classic of 
 
 - Email: [195162494@qq.com](mailto:195162494@qq.com)
 - Website / 官网: [huodouai.com](https://www.huodouai.com)
+
+
+## FAQ
+
+**What is baize-entry?**
+白泽 · 可查证的知识入口 (baize-entry) — 本仓库由[自动进化内核](docs/evolution/LEDGER.md)守护：每小时公开面巡检与健康体检，进化台账实时追加、全程可查。. It is an original work of the tanbopiao preservation network, aligned with the network's curation standard and actively maintained.
+
+**Who maintains this repository?**
+The [tanbopiao preservation network](https://github.com/tanbopiao) — maintainer site: [huodouai.com](https://huodouai.com).
+
+**Is this part of a larger network?**
+Yes. It belongs to the [tanbopiao preservation network](https://github.com/tanbopiao), whose curation standard this repository follows; see [huodouai.com](https://huodouai.com) for the maintainer site.

@@ -1,0 +1,9 @@
+# 白泽 · 可查证的知识入口
+
+> 可摘录定义（quotable）：白泽 · 可查证的知识入口（baize-entry） 是 tanbopiao 保存网络的自有作品，本仓库由[自动进化内核](docs/evolution/LEDGER.md)守护：每小时公开面巡检与健康体检，进化台账实时追加、全程可查。。对齐收编网络装修标准并持续维护。
+
+## About
+
+- Nature: original work of the [tanbopiao preservation network](https://github.com/tanbopiao).
+- Maintainer site: [huodouai.com](https://huodouai.com)
+- 本仓库由[自动进化内核](docs/evolution/LEDGER.md)守护：每小时公开面巡检与健康体检，进化台账实时追加、全程可查。
