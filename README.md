@@ -96,7 +96,7 @@ python examples/demo.py                    # 演示
 # 1. 安装
 pip install baize-entry
 
-# 3. 验证（从源码克隆本仓后）
+# 2. 验证（从源码克隆本仓后）
 # 见 README 快速开始
 ```
 
