@@ -1,74 +1,33 @@
-name: Evolution Kernel
-
-# 白泽自动进化内核：每小时 :43 班次（对齐仓库生长规范班次约定）。
-# 冲刺期只巡检公开面洁净度，发现即报不擅改；冲刺结束后进入常态体检。
-# 全绿静默：不写账、不开票、不提交。
-
+name: evolution-shift
 on:
   schedule:
-    - cron: '43 * * * *'
-  workflow_dispatch:
-
+    - cron: "37 0 * * 1" # 每周一 08:37 北京时间一班（轻量低频）
+  workflow_dispatch: {}
 permissions:
   contents: write
-  issues: write
-
 concurrency:
-  group: evolution-kernel
-  cancel-in-progress: false
-
+  group: evolution-shift
+  cancel-in-progress: true
 jobs:
-  evolve:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
+  shift:
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
-
-      - name: Run evolution kernel
-        env:
-          EVOLUTION_SUMMARY: /tmp/evolution_summary.json
-        run: python scripts/evolution_kernel.py
-
-      - name: Commit ledger and file patrol issue
-        env:
-          GH_TOKEN: ${{ github.token }}
+          python-version: "3.11"
+      - name: run evolution shift
         run: |
-          if [ -f /tmp/evolution_summary.json ]; then
-            FINDINGS=$(python -c "import json;print(len(json.load(open('/tmp/evolution_summary.json'))['findings']))")
+          if [ -f seeds/pending/shift.json ]; then
+            python -m evolution --shift seeds/pending/shift.json
           else
-            FINDINGS=0
+            echo "no pending shift; quiet"
           fi
-          if [ -f docs/evolution/LEDGER.md ] && ! git diff --quiet docs/evolution/LEDGER.md; then
-            git config user.name "baize-evolution-kernel"
-            git config user.email "baize-kernel@users.noreply.github.com"
-            git add docs/evolution/LEDGER.md
-            git commit -m "evolution: kernel ledger update $(date -u +%FT%TZ)"
-            git push
-          fi
-          # 自愈：巡检标签不存在则先建，防建 issue 因缺标签整轮失败
-          gh label create evolution-patrol --force >/dev/null 2>&1 || true
-          if [ "$FINDINGS" -gt 0 ]; then
-            BODY=$(cat /tmp/evolution_summary.json)
-            EXISTING=$(gh issue list --label evolution-patrol --state open --json number --jq 'length')
-            if [ "$EXISTING" -gt 0 ]; then
-              gh issue comment "$(gh issue list --label evolution-patrol --state open --json number --jq '.[0].number')" \
-                --body "新一轮巡检发现（$(date -u +%FT%TZ)）：
-
-          \`\`\`json
-          $BODY
-          \`\`\`"
-            else
-              gh issue create \
-                --label evolution-patrol \
-                --title "进化内核巡检发现（需拍板）" \
-                --body "内核在公开面巡检中发现以下线索，按「发现即报不擅改」纪律等待拍板：
-
-          \`\`\`json
-          $BODY
-          \`\`\`"
-            fi
-          fi
+      - name: commit ledger
+        run: |
+          git config user.name "evolution-bot"
+          git config user.email "evolution-bot@users.noreply.github.com"
+          git add ledger
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "evolution: 班次台账更新（自动）"
+          git push
